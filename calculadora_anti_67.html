@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora do Caos</title>
+
+<style>
+body {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial;
+}
+
+.calculadora {
+    background: #111;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+#display {
+    width: 100%;
+    height: 60px;
+    font-size: 22px;
+    margin-bottom: 10px;
+    text-align: right;
+    padding: 10px;
+}
+
+button {
+    width: 60px;
+    height: 60px;
+    margin: 3px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.linha {
+    display: flex;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculadora">
+    <input type="text" id="display" placeholder="digita aí..." oninput="checarErro()">
+
+    <div class="linha">
+        <button onclick="add('7')">7</button>
+        <button onclick="add('8')">8</button>
+        <button onclick="add('9')">9</button>
+        <button onclick="add('/')">÷</button>
+        <button onclick="add('%')">%</button>
+    </div>
+
+    <div class="linha">
+        <button onclick="add('4')">4</button>
+        <button onclick="add('5')">5</button>
+        <button onclick="add('6')">6</button>
+        <button onclick="add('*')">×</button>
+        <button onclick="add('**')">^</button>
+    </div>
+
+    <div class="linha">
+        <button onclick="add('1')">1</button>
+        <button onclick="add('2')">2</button>
+        <button onclick="add('3')">3</button>
+        <button onclick="add('-')">−</button>
+        <button onclick="add('Math.sqrt(')">√</button>
+    </div>
+
+    <div class="linha">
+        <button onclick="add('0')">0</button>
+        <button onclick="add('.')">.</button>
+        <button onclick="calcular()">=</button>
+        <button onclick="add('+')">+</button>
+        <button onclick="add('(')">(</button>
+    </div>
+
+    <div class="linha">
+        <button onclick="add(')')">)</button>
+        <button onclick="add('Math.sin(')">sin</button>
+        <button onclick="add('Math.cos(')">cos</button>
+        <button onclick="add('Math.tan(')">tan</button>
+        <button onclick="back()">⌫</button>
+    </div>
+
+    <div class="linha">
+        <button onclick="limpar()" style="width: 100%">C</button>
+    </div>
+</div>
+
+<script>
+function add(v) {
+    document.getElementById("display").value += v;
+}
+
+function limpar() {
+    document.getElementById("display").value = "";
+}
+
+function back() {
+    let d = document.getElementById("display");
+    d.value = d.value.slice(0, -1);
+}
+
+function checarErro() {
+    let valor = document.getElementById("display").value.replace(/\\s/g,'');
+
+    if (valor === "67+67*67" || valor === "67+67×67") {
+        document.getElementById("display").value = "erro kkkkk";
+    }
+}
+
+function calcular() {
+    let d = document.getElementById("display");
+    let valor = d.value.replace(/×/g, "*");
+
+    if (valor === "67+67*67") {
+        d.value = "erro kkkkk";
+        return;
+    }
+
+    try {
+        d.value = eval(valor);
+    } catch {
+        d.value = "erro kkkkk";
+    }
+}
+</script>
+
+</body>
+</html>
